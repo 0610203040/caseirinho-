@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CASEIRINHO</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+/* FUNDO PREMIUM */
+
+body{
+
+background:
+linear-gradient(rgba(247,238,226,.88), rgba(247,238,226,.88)),
+url("ChatGPT Image 16 de mai. de 2026, 13_59_29.png");
+
+background-size:cover;
+background-position:center top;
+background-repeat:no-repeat;
+background-attachment:fixed;
+
+color:#4e2c17;
+overflow-x:hidden;
+min-height:100vh;
+
+}
+
+/* TOPO */
+
+.topo{
+
+position:relative;
+
+padding:55px 20px 110px;
+
+text-align:center;
+
+background:
+linear-gradient(
+180deg,
+rgba(140,76,30,.92),
+rgba(184,120,63,.88)
+);
+
+overflow:hidden;
+
+border-radius:0 0 70px 70px;
+
+box-shadow:0 12px 40px rgba(0,0,0,.18);
+
+}
+
+/* CURVA */
+
+.topo::after{
+
+content:'';
+
+position:absolute;
+
+left:0;
+bottom:-2px;
+
+width:100%;
+height:120px;
+
+background:#f7ecde;
+
+border-radius:100% 100% 0 0;
+
+}
+
+/* LOGO */
+
+.logo{
+
+width:120px;
+height:120px;
+
+border-radius:50%;
+
+object-fit:cover;
+
+background:white;
+
+padding:8px;
+
+border:5px solid rgba(255,255,255,.95);
+
+margin-bottom:18px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.18);
+
+position:relative;
+z-index:5;
+
+}
+
+/* TITULO */
+
+.topo h1{
+
+font-size:70px;
+font-weight:700;
+letter-spacing:3px;
+
+color:white;
+
+text-shadow:0 8px 25px rgba(0,0,0,.25);
+
+position:relative;
+z-index:5;
+
+}
+
+.topo p{
+
+margin-top:10px;
+
+font-size:22px;
+
+font-style:italic;
+
+color:#fff5ea;
+
+position:relative;
+z-index:5;
+
+}
+
+/* CONTAINER */
+
+.container{
+
+max-width:1300px;
+
+margin:auto;
+
+padding:40px 20px;
+
+}
+
+/* TITULO */
+
+.titulo-section{
+
+display:flex;
+
+align-items:center;
+justify-content:center;
+
+gap:18px;
+
+font-size:42px;
+
+font-weight:700;
+
+margin-bottom:45px;
+
+color:#73401d;
+
+}
+
+.titulo-section::before,
+.titulo-section::after{
+
+content:'';
+
+width:120px;
+height:3px;
+
+background:#c8a27d;
+
+border-radius:20px;
+
+}
+
+/* GRID */
+
+.grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(280px,1fr));
+
+gap:30px;
+
+}
+
+/* CARD */
+
+.card{
+
+background:rgba(255,249,243,.94);
+
+border-radius:30px;
+
+overflow:hidden;
+
+transition:.3s;
+
+border:2px solid rgba(214,180,140,.20);
+
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+backdrop-filter:blur(6px);
+
+position:relative;
+
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 18px 35px rgba(0,0,0,.12);
+
+}
+
+.card img{
+
+width:100%;
+height:220px;
+
+object-fit:cover;
+
+}
+
+/* INFO */
+
+.info{
+
+padding:22px;
+
+}
+
+.info h2{
+
+font-size:26px;
+
+margin-bottom:10px;
+
+color:#5c3114;
+
+}
+
+.info p{
+
+font-size:15px;
+
+line-height:1.6;
+
+color:#7b5d47;
+
+margin-bottom:20px;
+
+}
+
+/* RODAPE */
+
+.rodape{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+gap:10px;
+
+}
+
+/* PREÇO */
+
+.preco{
+
+font-size:32px;
+font-weight:700;
+
+color:#8a4516;
+
+}
+
+/* BOTÃO */
+
+.btn{
+
+border:none;
+
+background:#8b4a18;
+
+color:white;
+
+padding:13px 22px;
+
+border-radius:16px;
+
+font-weight:700;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.btn:hover{
+
+background:#a55d27;
+
+transform:scale(1.05);
+
+}
+
+/* CARRINHO */
+
+.carrinho{
+
+position:fixed;
+
+bottom:20px;
+right:20px;
+
+background:#7a3e16;
+
+width:70px;
+height:70px;
+
+border-radius:50%;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:30px;
+
+cursor:pointer;
+
+box-shadow:0 10px 25px rgba(0,0,0,.35);
+
+z-index:3000;
+
+color:white;
+
+}
+
+/* CONTADOR */
+
+.contador{
+
+position:absolute;
+
+top:-5px;
+right:-5px;
+
+background:#e53935;
+
+width:28px;
+height:28px;
+
+border-radius:50%;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:12px;
+font-weight:bold;
+
+color:white;
+
+}
+
+/* MODAL */
+
+.modal{
+
+position:fixed;
+
+inset:0;
+
+background:rgba(0,0,0,.75);
+
+display:none;
+
+justify-content:center;
+align-items:center;
+
+padding:20px;
+
+z-index:4000;
+
+}
+
+.modal-box{
+
+background:#fff9f3;
+
+width:100%;
+max-width:450px;
+
+border-radius:30px;
+
+padding:25px;
+
+color:#2b1d14;
+
+box-shadow:0 10px 40px rgba(0,0,0,.25);
+
+}
+
+.modal-box h2{
+
+margin-bottom:20px;
+
+font-size:32px;
+
+color:#6b3b19;
+
+}
+
+.lista{
+
+margin-bottom:20px;
+
+max-height:300px;
+
+overflow:auto;
+
+}
+
+.item{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+gap:15px;
+
+margin-bottom:15px;
+
+padding-bottom:12px;
+
+border-bottom:1px solid rgba(0,0,0,.08);
+
+}
+
+.nome-item{
+
+font-size:15px;
+font-weight:600;
+
+}
+
+.valor-item{
+
+font-weight:700;
+
+color:#8b4513;
+
+}
+
+.btn-remover{
+
+width:34px;
+height:34px;
+
+border:none;
+
+border-radius:50%;
+
+background:#e53935;
+
+color:white;
+
+font-weight:bold;
+
+cursor:pointer;
+
+}
+
+.total{
+
+font-size:28px;
+font-weight:700;
+
+margin-bottom:20px;
+
+}
+
+textarea{
+
+width:100%;
+height:100px;
+
+border:none;
+
+border-radius:18px;
+
+padding:15px;
+
+resize:none;
+
+margin-bottom:20px;
+
+outline:none;
+
+background:#f3e8da;
+
+}
+
+.finalizar{
+
+width:100%;
+
+border:none;
+
+background:#25D366;
+
+color:white;
+
+padding:16px;
+
+border-radius:16px;
+
+font-size:18px;
+font-weight:700;
+
+cursor:pointer;
+
+}
+
+.fechar{
+
+margin-top:15px;
+
+width:100%;
+
+border:none;
+
+background:#e53935;
+
+color:white;
+
+padding:14px;
+
+border-radius:16px;
+
+cursor:pointer;
+
+}
+
+/* ADMIN */
+
+.abrir-admin{
+
+position:fixed;
+
+left:20px;
+bottom:20px;
+
+width:65px;
+height:65px;
+
+border:none;
+
+border-radius:50%;
+
+background:#8b4a18;
+
+color:white;
+
+cursor:pointer;
+
+z-index:5000;
+
+font-size:24px;
+
+box-shadow:0 10px 25px rgba(0,0,0,.25);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+-webkit-tap-highlight-color:transparent;
+
+touch-action:manipulation;
+
+}
+
+/* ADMIN MODAL */
+
+.admin-modal{
+
+position:fixed;
+
+inset:0;
+
+background:rgba(0,0,0,.85);
+
+display:none;
+
+justify-content:center;
+align-items:center;
+
+padding:20px;
+
+z-index:6000;
+
+}
+
+.admin-box{
+
+background:#fff8f0;
+
+width:100%;
+max-width:500px;
+
+border-radius:25px;
+
+padding:25px;
+
+max-height:90vh;
+
+overflow:auto;
+
+}
+
+.admin-box h2{
+
+margin-bottom:20px;
+
+color:#3a2415;
+
+}
+
+.admin-box input,
+.admin-box textarea{
+
+width:100%;
+
+padding:14px;
+
+margin-bottom:15px;
+
+border:none;
+
+border-radius:12px;
+
+background:#f0e5da;
+
+color:#2b1d14;
+
+outline:none;
+
+}
+
+.admin-box textarea{
+
+height:100px;
+
+resize:none;
+
+}
+
+.salvar-produto{
+
+width:100%;
+
+padding:14px;
+
+border:none;
+
+background:#7a3e16;
+
+color:white;
+
+font-size:16px;
+font-weight:700;
+
+border-radius:14px;
+
+cursor:pointer;
+
+}
+
+.fechar-admin{
+
+width:100%;
+
+padding:14px;
+
+border:none;
+
+background:#e53935;
+
+color:white;
+
+font-size:16px;
+font-weight:700;
+
+border-radius:14px;
+
+cursor:pointer;
+
+margin-top:20px;
+
+}
+
+/* RESPONSIVO */
+
+@media(max-width:700px){
+
+.topo h1{
+font-size:42px;
+}
+
+.topo p{
+font-size:16px;
+}
+
+.titulo-section{
+font-size:30px;
+}
+
+.titulo-section::before,
+.titulo-section::after{
+width:40px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- TOPO -->
+
+<div class="topo">
+
+<img class="logo"
+src="C:\Users\iardo\Downloads\ChatGPT Image 16 de mai. de 2026, 13_29_26.png">
+
+<h1>
+CASEIRINHO
+</h1>
+
+<p>
+Feito à mão, com carinho ❤️
+</p>
+
+</div>
+
+<!-- PRODUTOS -->
+
+<div class="container">
+
+<h2 class="titulo-section">
+Bolos, Pães & Pão de Queijo
+</h2>
+
+<div class="grid"></div>
+
+</div>
+
+<!-- CARRINHO -->
+
+<div class="carrinho" onclick="abrirCarrinho()">
+
+🛒
+
+<div class="contador" id="contador">
+0
+</div>
+
+</div>
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+
+<div class="modal-box">
+
+<h2>
+Seu Pedido
+</h2>
+
+<div class="lista" id="lista"></div>
+
+<div class="total" id="total">
+Total: R$ 0,00
+</div>
+
+<textarea id="obs"
+placeholder="Observações do pedido..."></textarea>
+
+<button class="finalizar"
+onclick="enviarWhatsApp()">
+Finalizar Pedido no WhatsApp
+</button>
+
+<button class="fechar"
+onclick="fecharCarrinho()">
+Fechar
+</button>
+
+</div>
+
+</div>
+
+<!-- BOTÃO ADMIN -->
+
+<button class="abrir-admin">
+⚙️
+</button>
+
+<!-- ADMIN -->
+
+<div class="admin-modal" id="adminModal">
+
+<div class="admin-box">
+
+<h2>
+Painel Administrativo
+</h2>
+
+<input type="text"
+id="nomeProduto"
+placeholder="Nome do produto">
+
+<input type="text"
+id="precoProduto"
+placeholder="Preço Ex: R$ 15,00">
+
+<input type="text"
+id="imagemProduto"
+placeholder="Link da imagem">
+
+<textarea id="descricaoProduto"
+placeholder="Descrição"></textarea>
+
+<button class="salvar-produto"
+onclick="adicionarNovoProduto()">
+Adicionar Produto
+</button>
+
+<button class="fechar-admin"
+onclick="fecharAdmin()">
+Fechar
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let pedidos = [];
+
+let produtos = [
+
+{
+nome:"BOLO DE TAPIOCA",
+descricao:"Bolo artesanal de tapioca granulada.",
+preco:38,
+imagem:"https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+nome:"PÃO DE QUEIJO",
+descricao:"Pão de queijo artesanal quentinho.",
+preco:18,
+imagem:"https://images.unsplash.com/photo-1621852004158-f3bc188ace2d?q=80&w=1200&auto=format&fit=crop"
+}
+
+];
+
+function renderizarProdutos(){
+
+let grid =
+document.querySelector(".grid");
+
+grid.innerHTML = "";
+
+produtos.forEach((produto,index)=>{
+
+grid.innerHTML += `
+
+<div class="card">
+
+<img src="${produto.imagem}">
+
+<div class="info">
+
+<h2>${produto.nome}</h2>
+
+<p>${produto.descricao}</p>
+
+<div class="rodape">
+
+<div class="preco">
+R$ ${produto.preco.toFixed(2)}
+</div>
+
+<button class="btn"
+onclick="adicionarPedido('${produto.nome}',${produto.preco})">
+Adicionar
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+function adicionarPedido(nome,preco){
+
+pedidos.push({
+nome,
+preco
+});
+
+atualizarCarrinho();
+
+}
+
+function atualizarCarrinho(){
+
+document.getElementById("contador").innerHTML =
+pedidos.length;
+
+}
+
+function abrirCarrinho(){
+
+document.getElementById("modal")
+.style.display = "flex";
+
+}
+
+function fecharCarrinho(){
+
+document.getElementById("modal")
+.style.display = "none";
+
+}
+
+function enviarWhatsApp(){
+
+alert("Pedido enviado!");
+
+}
+
+function loginAdmin(){
+
+let senha =
+prompt("Digite a senha ADM");
+
+if(senha === "061020Ia@"){
+
+document.getElementById("adminModal")
+.style.display = "flex";
+
+}else{
+
+alert("Senha incorreta!");
+
+}
+
+}
+
+function fecharAdmin(){
+
+document.getElementById("adminModal")
+.style.display = "none";
+
+}
+
+/* CORREÇÃO MOBILE ADMIN */
+
+document.querySelector(".abrir-admin")
+.addEventListener("click", function(){
+
+loginAdmin();
+
+});
+
+document.querySelector(".abrir-admin")
+.addEventListener("touchstart", function(e){
+
+e.preventDefault();
+
+loginAdmin();
+
+});
+
+renderizarProdutos();
+
+</script>
+
+</body>
+</html>
